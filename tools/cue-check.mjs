@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { cutTimes } from './join-profile.mjs';
 
 const TOLERANCE = 2; // frames
+// In 13 studied motion-design films (product films and reels) at most 45% of hard cuts sat within 2 frames of a beat.
+// A tighter lock suits a music-led edit (an AMV, a music video), where the cut is the beat; elsewhere it reads as metronomic.
+const LOCKED = 0.6;
 
 export function compareCuts({ cuts, cues, fps = 30, half = false, tolerance = TOLERANCE }) {
   const beats = cues.filter((c) => c.role === 'beat').map((c) => c.t).sort((a, b) => a - b);
@@ -24,6 +27,7 @@ export function compareCuts({ cuts, cues, fps = 30, half = false, tolerance = TO
     byChance: Math.round(Math.min(1, (2 * tolerance + 1) / (gap * fps)) * 100) / 100, // what random cuts would score
     medianOffset: offs.length ? offs[offs.length >> 1] : null,
     beatsUsed: Math.round((new Set(on.map((r) => r.cue)).size / marks.length) * 100) / 100,
+    lockedToBeat: rows.length >= 8 && on.length / rows.length > LOCKED,
     rows,
   };
 }
@@ -37,6 +41,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const r = compareCuts({ cuts: await cutTimes({ input }), cues: JSON.parse(readFileSync(a[ci + 1], 'utf8')).cues, half: a.includes('--half') });
     for (const x of r.rows) console.log(`${x.cut.toFixed(2)}s  ${Math.abs(x.offFrames) <= TOLERANCE ? 'on ' : 'OFF'}  ${x.offFrames > 0 ? '+' : ''}${x.offFrames} frames from ${x.cue}s`);
     console.log(`${r.onCue} of ${r.cuts} hard cuts are within ${TOLERANCE} frames of a beat (random cuts would manage about ${Math.round(r.byChance * 100)}%). Median offset ${r.medianOffset} frames. Beats used: ${Math.round(r.beatsUsed * 100)}%.`);
+    if (r.lockedToBeat) console.log(`Most cuts sit on the beat grid. Right for a music-led edit (AMV, music video); in a product film or reel it reads as metronomic (studied films: at most 45%). Move some cuts to accents, phrase points and motion peaks.`);
     console.log('An off cut is only a fault if it was meant to land. Soft joins are not judged. Whether it feels right needs ears.');
   } catch (e) { console.error(e.message); process.exit(1); }
 }

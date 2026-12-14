@@ -20,7 +20,11 @@ Decide what the centrepiece is made of and how it moves, then let every micro-an
 Pick the two or three the mechanism implies (for a folding product: panel overlap, a quiet hinge settle, a contact shadow) and use them wherever the mechanism appears, so the piece has **one physics**.
 
 ## 3. Aliveness during a hold
-**No motion beats bad motion** [V]. Banned: lazy "breathing" (scaling up and down in a loop), and a slow pan or push in the back half of a shot, which disturbs the sightline. A held frame stays still, or carries only a **small, finite, deterministic jitter** derived from the frame. Allowed: motion that is an **event of the product** (a light catch when a part moves, a shadow tightening on contact). Never loop forever or use wall-clock time. Stagger reveals to the voice or the cue instead of animating idle things.
+**A hold drifts one way and hands its speed to the exit** [measured, 13 films]. In product films and graphic reels, frames where nothing moved were 4 to 13 percent of the running time (a minimal type film 40, footage reels about 30). Held words kept shrinking or growing: one shrank 9 percent in 0.42 s, speeding up, and the cut came on its fastest frame. Sets and interfaces kept drifting after they settled.
+- **Drift:** one direction per shot (push in, pull out, slide), about 2 to 10 percent of scale or a slow pan across the hold. It starts as the entrance settles, never late in the shot, and speeds up into the exit or cut. Vary it between shots (ban 1.9).
+- **A still is a choice:** declare it in the storyboard with a reason (a reading beat, a punchline, the pause before the biggest hit).
+- **Banned:** "breathing" (up and down in a loop), drift that reverses or wanders, drift that pulls the eye off the focal point while it is read, motion on wall-clock time. **No motion beats bad motion** [V]: if a drift cannot be clean, hold still and declare it.
+- Also allowed: motion that is an **event of the product** (a light catch when a part moves, a shadow tightening on contact). Stagger reveals to the voice or the cue instead of animating idle things.
 
 ## 4. Motion blur
 - A **180 degree shutter** is the film norm; narrower reads staccato, wider adds speed [B]. Start at 180.
@@ -30,7 +34,7 @@ Pick the two or three the mechanism implies (for a folding product: panel overla
 - After a time remap (slow motion), blur follows the **remapped** speed, not the clip's original speed ([shots and time](shots-and-time.md)).
 
 ## 5. Banned (see [bans](bans.md))
-Default bounce (1.2); fast moves with no blur (1.13); one effect on every element (1.3); idle breathing or slow back-half pans; physics unrelated to the product's material.
+Default bounce (1.2); fast moves with no blur (1.13); one effect on every element (1.3); breathing loops, or drift that reverses, wanders or starts late; physics unrelated to the product's material.
 
 ## Check
-Contact sheet at the peak of the fastest move (blur present, type legible); sample the overshoot against the declared percent; `tools/curve-audit.mjs` for springs; look at the held frames for stillness you did not declare.
+Contact sheet at the peak of the fastest move (blur present, type legible); sample the overshoot against the declared percent; `tools/curve-audit.mjs` for springs; `tools/motion-pulses.mjs` for frozen against drifting frames and the longest frozen runs; a frozen run you did not declare is a finding.

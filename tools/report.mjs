@@ -7,6 +7,7 @@ import { hashFile } from './lib/run.mjs';
 import { probeEnvironment } from './probe.mjs';
 import { contactSheet } from './contact-sheet.mjs';
 import { motionEnergy } from './motion-energy.mjs';
+import { motionPulses, motionFindings } from './motion-pulses.mjs';
 import { joinProfile } from './join-profile.mjs';
 import { flashCheck } from './flash-check.mjs';
 import { deliverCheck } from './deliver-check.mjs';
@@ -44,6 +45,13 @@ export async function buildReport({ input, projectDir, contract, outDir, draft =
   evidence.push(`motion-energy curve: ${curvePath}`);
   for (const d of me.deadAir) findings.push({ id: 'dead-air', severity: 2, message: `almost no motion from ${d.start.toFixed(1)}s to ${d.end.toFixed(1)}s with no declared hold`, evidence: curvePath });
   if (me.flat) findings.push({ id: 'flat-motion', severity: 2, message: 'motion energy is nearly constant across the whole file', evidence: curvePath });
+
+  // how it moves: frozen against drifting holds, pulses, and whether cuts are made on motion
+  const mp = await motionPulses({ input, holds: holds.map((h) => ({ start: h.from, end: h.to })) });
+  const pulsePath = join(outDir, 'motion-pulses.json');
+  writeFileSync(pulsePath, JSON.stringify(mp, null, 1));
+  evidence.push(`motion pulses: ${pulsePath} (still ${Math.round((mp.stillShare ?? 0) * 100)}%, drifting ${Math.round((mp.driftShare ?? 0) * 100)}%, cuts on motion ${mp.cuts.onMotion === null ? 'n/a' : `${Math.round(mp.cuts.onMotion * 100)}%`})`);
+  findings.push(...motionFindings(mp, pulsePath));
 
   // safety first: flashing is a top-severity fault in any film
   const fl = await flashCheck({ input });

@@ -36,7 +36,7 @@ If you cannot name what is carried, use a hard cut.
 8. **Stock fade, slide, push, wipe:** basic; allowed for a quiet dissolve, never the whole piece (1.19).
 
 ## 4. Build notes (30 fps)
-- **Velocity-matched cut:** cut at **peak velocity** with the same direction and speed on both sides, so the eye never sees the seam [V]. Hide the join at maximum cover or blur, never on a calm still.
+- **Velocity-matched cut:** cut at **peak velocity** with the same direction and speed on both sides, so the eye never sees the seam [V]. Hide the join at maximum cover or blur, never on a calm still. Measured [13 films]: in five of the seven films that often cut on motion, most such cuts sped up into the cut and slowed after it.
 - **Length [measured, 186 soft joins in ten films]:** the visible change takes a median 12 frames, usually 7 to 19, rarely over 26. Longer moves (30 to 45) include wind-up and settle. Vary lengths.
 - **Zoom punch:** scale to about 160 percent over about 10 frames with blur into the cut, settle from 160 to 100 on the other side, aimed at a focal point.
 - **Whip pan:** 1,000 to 2,000 px of travel at 1080p, blur on, same direction.
@@ -51,7 +51,7 @@ If you cannot name what is carried, use a hard cut.
 Write `transitionOut` as the technique **and** what is carried (`camera-through-type`, `numeral-carry-becomes-counter`), plus `payoff` and `productLink`. Sound: riser predicts, whoosh carries, impact lands, loudest part on the exact end frame ([sound](sound.md)); silence before the biggest join.
 
 ## 6. Limits
-No primary breakdowns from elite studios were found; the principles (carry something, match, camera over effect, payoff) come from tutorials, trade analysis of Apple's films and HeyGen's published doctrine. Measure real references before trusting numbers.
+No studio breakdowns were found. The principles come from tutorials, trade analysis of Apple's films and HeyGen's doctrine, checked against 13 measured films.
 
 ## Check
 Contact sheet two frames before, at, and two frames after each join; read it as a flipbook; run the removal test; run the slideshow check.

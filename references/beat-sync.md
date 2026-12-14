@@ -27,6 +27,7 @@ Convert once with `round(seconds * fps)` using the piece's single fps. Account f
 - A **beat** is a pulse; a **bar** groups beats (often 4); a **phrase** groups bars (often 4 or 8); a **section** is a stretch with a different energy (intro, verse, build, drop).
 - Land **big** moves (a camera move, a logo, a scene change) on phrase and section boundaries. Land **small** moves (a word, a detail) on beats and offbeats. Hold across the last phrase for the hero.
 - **Do not cut on every beat.** It becomes metronomic and predictable. Vary shot length; a cut slightly off the beat can create tension. Speed up cutting as the music builds, hold at the payoff. [B]
+- **Measured** [13 films]: product films and reels put at most 45 percent of hard cuts within 2 frames of a beat (random cuts would score 10 to 30). They meet the sound three ways: locked to the beat for one run (a word per beat in a closing list, a panel per beat), cut on sound hits rather than the grid, or led by voice and motion. A music-led edit (an AMV, a music video) is the exception: there the cut is the beat, landed on the accents, not on a flat grid. `cue-check.mjs` flags a film locked to the beat.
 - Plan a tempo map for tempo changes, pickups and syncopation; do not force a constant BPM.
 
 ## Rules for the score

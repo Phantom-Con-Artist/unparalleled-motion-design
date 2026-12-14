@@ -15,8 +15,9 @@ When there is a voice, **the voice is the clock**: it never waits for the visual
 
 ## 3. Generate and keep a timing file
 Generate **per line**, so one line can be redone without moving the rest. Keep `voice.json`: `{"lines":[{"id","text","start","end","shot","words":[{"id","text","start","end"}]}]}` in **seconds** (caption types in milliseconds must be divided by 1000). Then set the storyboard and cue map from it.
-- **HeyGen TTS** returns word timestamps in the same call (best quality; needs a sign-in or key). **ElevenLabs, Gemini and local Kokoro** return audio only: **transcribe the generated audio** (Whisper, or the Parakeet/whisper path in HyperFrames) to get word times, then **diff the transcript against the script** to catch skipped or mispronounced words.
-- **Local and free:** Kokoro runs on device; HyperFrames' `tts` command uses it. A new take needs new timings. If a provider or key is missing, say so and ask before substituting a different voice.
+- **Local and free (default):** `python3 tools/speak.py script.txt --out voice` reads the script with Kokoro on the computer's own processor and writes `voice.wav` and `voice.json` with word times (English only). Default voice George, speed 1.1. Edit a line and run again: only that line is re-spoken. Not installed? `node tools/voice-setup.mjs` shows the folder and size; **ask, then** add `--yes`. Never swap voices silently.
+- **The user's recording, or audio exported from any service:** `python3 tools/align.py audio.wav script.txt --out voice.json` finds each word and lists what differs from the script (setup needs `--align`). Its times are looser than Kokoro's own: about 0.1 s, worse on soft starts. Some services (HeyGen, ElevenLabs) can return timings themselves.
+- A new take needs new timings. Both tools mark a time they had to guess with `"guess": true`: never land a key action on one without checking.
 - **Rights:** use a voice you may use; cloned voices need the owner's consent; say when a voice is synthetic where required [I].
 - Run `node tools/voice-check.mjs voice.json` for pace, run-on lines, breaths, overlap and lines outside their shot.
 

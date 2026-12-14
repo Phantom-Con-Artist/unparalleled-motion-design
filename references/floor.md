@@ -7,7 +7,7 @@ Use when: read this **immediately before building** and again before delivery. T
 3. **Fonts and brand.** Confirm the font loaded (`document.fonts.check`), never a fallback; logo and mascot unmodified; no invented taglines or numbers.
 4. **One focal point per frame**; text inside the safe area; nothing covers the hero (`tools/analyze-boxes.mjs`).
 5. **Every join carries something and has a payoff.** No stock fade, slide or wipe as the only joins.
-6. **Smooth settles, not bounce.** Blur on fast moves. No idle breathing, no slow pan in the back half of a shot.
+6. **Smooth settles, not bounce.** Blur on fast moves. Holds drift one way into their exit; a still is declared with a reason. No breathing loops.
 7. **2D, 3D or blend per shot, with a reason**; a piece over about 15 s uses two modes.
 8. **Low-fi full render first**; render to a new path; never re-encode in place.
 9. **Listen.** Open the voice or music track alone; measure loudness (`tools/deliver-check.mjs`); verify cues against the audio image.

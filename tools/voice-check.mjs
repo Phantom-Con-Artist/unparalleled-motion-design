@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const MAX_WPM = 170;
+const MAX_WPM = 170; // whole piece, pauses included: the published range is an average, so one quick line does not break it
+const MAX_CHARS_PER_SECOND = 20; // one line; also the ceiling for captions
 const MAX_WORDS_PER_LINE = 28;
 const MIN_BREATH = 0.15;
 
@@ -18,10 +19,16 @@ export function checkVoice({ lines, shots = [] }) {
   for (const l of sorted) {
     const n = wordCount(l.text);
     const dur = l.end - l.start;
-    if (dur > 0 && (n / dur) * 60 > MAX_WPM) add('voice-too-fast', 3, `line ${l.id} runs at ${Math.round((n / dur) * 60)} wpm; finished video usually sits around 125 to 150`, `voice line ${l.id}`);
+    const cps = String(l.text).trim().length / dur;
+    if (dur > 0 && cps > MAX_CHARS_PER_SECOND) add('line-too-fast', 3, `line ${l.id} runs at ${Math.round(cps)} characters per second; over ${MAX_CHARS_PER_SECOND} is hard to follow or caption`, `voice line ${l.id}`);
     if (n > MAX_WORDS_PER_LINE) add('run-on-line', 2, `line ${l.id} has ${n} words in one breath; write discrete cues so each on-screen piece can land on its word`, `voice line ${l.id}`);
     const shot = l.shot && shots.find((s) => s.id === l.shot);
     if (shot && (l.start < shot.startSec - 1e-6 || l.end > shot.endSec + 1e-6)) add('voice-outside-shot', 3, `line ${l.id} (${l.start}s to ${l.end}s) runs outside shot ${shot.id} (${shot.startSec}s to ${shot.endSec}s)`, `voice line ${l.id}`);
+  }
+  if (sorted.length) {
+    const span = Math.max(...sorted.map((l) => l.end)) - sorted[0].start;
+    const wpm = (sorted.reduce((n, l) => n + wordCount(l.text), 0) / span) * 60;
+    if (span > 0 && wpm > MAX_WPM) add('voice-too-fast', 3, `the voice runs at ${Math.round(wpm)} wpm overall; finished video usually sits around 125 to 150`, 'voice, whole piece');
   }
   for (let i = 1; i < sorted.length; i++) {
     const gap = sorted[i].start - sorted[i - 1].end;

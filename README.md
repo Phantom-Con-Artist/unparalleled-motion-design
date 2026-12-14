@@ -14,6 +14,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#warnings-and-disclaimer">Warnings</a> ·
   <a href="#limits">Limits</a> ·
   <a href="https://unparalleled-motion.pages.dev">Website</a>
 </p>
@@ -23,6 +24,8 @@
 Ask an agent for a video and you often get the same one: a dark ground, one card layout repeated, text that fades in. This skill changes how the agent works. It researches the product, plans every shot and every join, builds from tested moves, and checks the finished file before handing it over.
 
 It runs in Claude Code and any agent that reads skills. Videos are built with [Remotion](https://www.remotion.dev) by default; the craft rules work with other tools.
+
+> **Before you publish anything made with it, read the [warnings](#warnings-and-disclaimer):** flashing and photosensitive epilepsy, and brands, facts or assets an AI model may have invented.
 
 ## What it can make
 
@@ -112,6 +115,8 @@ That copies about 90 small text files (under 1 MB) into `.claude/skills/umd`, or
 | [OpenColorIO](https://opencolorio.org) command-line tools | Camera and ACES colour conversions | BSD-3-Clause |
 | [G'MIC](https://gmic.eu) | Textures and film looks for stills (untested with this skill) | CeCILL |
 | [rembg](https://github.com/danielgatis/rembg) | Background removal for `/showreel` | MIT |
+| [Kokoro](https://github.com/hexgrad/kokoro) | A narrator's voice, made on your computer, with the time of each word (about 1.8 GB) | Apache-2.0 |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Word times for your own recording | MIT |
 
 For librosa: `python3 -m venv .venv && .venv/bin/pip install librosa matplotlib soundfile`
 
@@ -164,6 +169,7 @@ flowchart LR
 | `report.mjs` | Runs everything it can; ranks findings; lists the rest as unverified |
 | `contact-sheet.mjs` | Frames at chosen times, safe-area overlay, `--range` strips for reading one join, `--squint` view for focal point and negative space |
 | `motion-energy.mjs` | Dead air, pile-ups, flat pace |
+| `motion-pulses.mjs` | Frozen and drifting holds, pulses of motion, and whether cuts are made on motion |
 | `deliver-check.mjs` | Size, fps, codec, audio, loudness, truncated files |
 | `slideshow-check.mjs` | Single-mode pieces, same-grammar runs, stock-only joins, missing product link or payoff |
 | `analyze-boxes.mjs`, `collect-boxes.mjs` | Per-frame text collisions, clipping, safe area, focus-blocking of the hero |
@@ -172,8 +178,9 @@ flowchart LR
 | `flash-check.mjs` | Screens for flashing that could trigger a seizure; a serious result blocks delivery |
 | `grade.mjs` | Reads tone and colour; writes and applies looks as standard `.cube` files |
 | `sound-kit.mjs` | Makes whooshes, hits, clicks and swells from a short score, and mixes them |
-| `cue-check.mjs` | How far each hard cut is from a beat, in frames |
+| `cue-check.mjs` | How far each hard cut is from a beat, in frames, and whether the edit is locked to the beat |
 | `cue_map.py`, `voice-check.mjs` | Beat and section candidates with a cue image; voice pace and timing |
+| `voice-setup.mjs`, `speak.py`, `align.py` | Set up the local voice after you agree; speak a script; time a recording against its script |
 | `probe.mjs`, `storyboard.mjs` | What is installed; reads and validates the shot list |
 | `assets-check.mjs`, `cutout.mjs` | Reads the `assets/` folder for a reel; cuts subjects out, or says who has to |
 | `ingest.mjs`, `plan-time.mjs` | Images, video, PDF, PPTX, DOCX to numbered items; exact time budget |
@@ -184,14 +191,34 @@ flowchart LR
 
 </details>
 
+## Warnings and disclaimer
+
+**Photosensitive epilepsy.** Motion graphics can flash, strobe, cut fast or show high-contrast stripes and saturated red. Any of these can trigger seizures in people with photosensitive epilepsy, and discomfort or migraine in others.
+- The report runs `flash-check.mjs` on every film. It screens against the WCAG 2.3.1 limits (no more than three general or red flashes in any one second), and flashing over a quarter of the frame blocks delivery.
+- It is a screen, not a certified test. It can miss fine stripes, patterns and small flashing areas.
+- Before you publish, watch the whole film and remove flashing that the film does not need.
+- Anything for broadcast, cinema or a large audience needs a proper photosensitivity test, such as the Harding test used for UK broadcast.
+- If flashing stays in, put a clear warning before the film starts.
+
+**Invented brands, facts and assets.** The agent runs on an AI language model, and models can make up things that look real: a logo, mascot, brand colour, typeface, tagline, statistic, quote, customer, award, price or product feature.
+- The skill tells the agent to source every brand value, never redraw a logo, never invent proof, and mark what it could not check as unverified. It cannot guarantee that the agent obeyed.
+- Before you publish, check every name, number and claim on screen against a source you trust.
+- Check that every logo, mascot, font and colour is the owner's real, current asset, used as their brand guidelines allow.
+- Treat anything marked unverified as unchecked.
+
+**Real brands and people.** Making a film about a product does not give you the right to use its name, logo or mascot. Get permission, or keep the film private. Never publish a film that could pass as an official ad from a company that did not make it. Do not use the voice tools, or anything else, to imitate a real person or to show people saying what they did not say.
+
+**Rights.** You are responsible for the rights to every piece of music, footage, image, font and voice in the film, whether you supplied it or the agent found it. The skill records sources and rights where it can. It cannot clear them for you.
+
+**No warranty.** The skill is provided as is, under the [MIT License](LICENSE). You are responsible for what you make with it and what you publish.
+
 ## Limits
 
 - **Alpha.** Results depend on your model and your request. No claim is made that it beats a plain prompt.
 - **Scripts cannot judge taste, hierarchy or sync with sound.** Someone has to watch the result.
 - **The Remotion and footage routes have been run from start to finish.** HyperFrames, Lottie, Blender, and `/polish` on a deck have not.
-- **Many numbers are starting points.** Join lengths were measured on ten films. Others, including loudness targets and platform safe areas, are marked unverified.
+- **Many numbers are starting points.** Join lengths were measured on ten films; holds, cuts on motion and beat lock on 13. Others, including loudness targets and platform safe areas, are marked unverified.
 - **`/showreel` edits; it does not create the work.** Background removal needs an installed tool such as `rembg`, a plain background with ImageMagick, or you.
-- **The flash check is a screen, not a certificate.** It can miss fine stripes and patterns. Have anything for broadcast or a large audience tested properly.
 
 ## Contributing and support
 

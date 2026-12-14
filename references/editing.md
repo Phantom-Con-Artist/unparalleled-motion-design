@@ -20,7 +20,9 @@ Use when: planning the cut (step 3), choreographing (step 4), and editing existi
 
 ## Cuts and transitions
 The full guidance is in [transitions](transitions.md); this is the short version.
-- **Cut on motion:** cut during an action so movement carries the eye across the edit.
+- **Cut on motion:** cut during an action so movement carries the eye across the edit. Most product films and graphic reels made a quarter to a half of their hard cuts on motion; a film cutting held words on the beat, and the footage reels, cut at rest [measured, 13 films; `tools/motion-pulses.mjs`].
+- **Brightness match:** push into a white or bright surface, hold one near-white frame, cut to a light scene whose objects are already moving. The eye reads one move, not a cut.
+- **Impact stack:** for a hit, three to six pieces of 1 to 3 frames each (flare, speed lines, burst, smear wipe), about 0.5 s in all, landing on the sound. One saturated frame just before a reveal (an impact frame) works once or twice a film. Stay within the flash limits (`tools/flash-check.mjs`).
 - **Match cut:** link shots by a shared shape, position or action (a circle becomes a badge becomes a chart dot, matched in size and position at the handoff; or one object exits as another enters at the same speed).
 - **Object wipe:** cut while a foreground object blocks the lens in both shots. **Whip pan:** motion blur hides the cut. **Camera move through type or a shape** is a strong 2D/3D handoff.
 - **J-cut and L-cut:** let sound lead or trail the picture to smooth a cut.

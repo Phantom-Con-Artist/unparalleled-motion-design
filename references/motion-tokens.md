@@ -26,7 +26,7 @@ Every animated element: scene, role, token and start frame. Declare holds in the
 
 ## Starting values
 - **Easing:** ease-out curves for things arriving, ease-in-out for things moving across the frame, short ease-in for things leaving. Linear only for constant-rate motion. [B: curves from a UI standards file]
-- **Asymmetry:** most of a move happens early; the last third is a slow settle. Exits are slightly shorter than entrances. [B]
+- **Asymmetry:** most of a move happens early; the last third is a slow settle. Exits are slightly shorter than entrances. [B] **Measured** (single moves in 13 studied films): an arrival covered 90 percent of its travel in its first 5 of 16 frames, then settled slowly; a move that ends in a cut or fills the frame speeds up, peaks at about three quarters of its length, and the cut comes on its fastest frame.
 - **Springs by character:** settle damping about 200 (no bounce) [B community preset]; snap damping 20, stiffness 200 [B]; playful damping 8 [B]. Remotion's default (damping 10) bounces [D]; never ship it unreviewed. Above damping of about 2*sqrt(stiffness*mass) a spring does not overshoot [I from another library; check `measureSpring`].
 - **Duration tiers at 30 fps** [I]: quick 8 to 12 frames, standard 15 to 24, slow 30 to 48. **Joins are measured:** median 12 frames, middle half 7 to 19, with half the visible change done by 40 percent of the join (`tools/join-profile.mjs`). Title moves are not measured yet.
 - **Overlap and stagger:** start the next element before the last settles, about 30 to 50 percent overlap [B generated guidance; still unverified]. Stagger repeated items 2 to 5 frames (0.05 to 0.15 s) [B]. Vary at least one of duration, easing or delay within a scene [B].
@@ -36,7 +36,7 @@ Every animated element: scene, role, token and start frame. Declare holds in the
 - **Frame rate:** 30 fps default; 24 for a cinematic feel [B]. Pick once; derive all frames from it.
 
 ## Holds and dead air
-A hold is a declared event with a duration and a reason. Motion energy near zero without a declared hold is a failure (`tools/motion-energy.mjs`).
+A hold is a declared event with a duration and a reason. Motion energy near zero without a declared hold is a failure (`tools/motion-energy.mjs`). A held frame drifts by default and a declared hold may be still ([motion physics](motion-physics.md)). `tools/motion-pulses.mjs` tells frozen frames from slow drift: in product films and reels 4 to 13 percent of frames were frozen.
 
 ## Checks
 `tools/curve-audit.mjs` (linear on non-constant roles, default spring, unmeasured springs, one token on most elements, scenes that start together). A passing audit proves the tokens are used, not that the motion is good: open the contact sheet.

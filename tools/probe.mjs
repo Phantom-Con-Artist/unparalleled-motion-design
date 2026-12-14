@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { run, hasBinary } from './lib/run.mjs';
+import { voiceHome, voicePython } from './voice-setup.mjs';
 
 async function ok(cmd, args) {
   try {
@@ -30,9 +31,13 @@ export async function probeEnvironment(cwd = process.cwd()) {
     } catch { /* unreadable package.json counts as absent */ }
   }
   if (!remotion && existsSync(join(cwd, 'node_modules', '.bin', 'remotion'))) remotion = true;
+  // the optional local voice lives in its own folder, shared by all projects (voice-setup.mjs)
+  const voice = voicePython(voiceHome());
+  const hasPackage = (m) => (existsSync(voice) ? ok(voice, ['-c', `import importlib.util as u, sys; sys.exit(0 if u.find_spec('${m}') else 1)`]) : false);
+  const [kokoro, fasterWhisper] = await Promise.all([hasPackage('kokoro'), hasPackage('faster_whisper')]);
   // optional finishing helpers: never required, never installed by the skill
   const [openColorIO, gmic, rembg] = await Promise.all([hasBinary('ociobakelut'), hasBinary('gmic'), hasBinary('rembg')]);
-  return { ffmpeg, ffprobe, node: process.version, python, librosa, librosaPython, remotion, blender, hyperframes, openColorIO, gmic, rembg };
+  return { ffmpeg, ffprobe, node: process.version, python, librosa, librosaPython, remotion, blender, hyperframes, openColorIO, gmic, rembg, kokoro, fasterWhisper };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
