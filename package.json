@@ -1,6 +1,6 @@
 {
   "name": "unparalleled-motion",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "A skill that makes coding agents direct motion-graphics video, not slideshows.",
   "type": "module",
   "bin": {

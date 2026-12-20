@@ -1,6 +1,6 @@
 # Shots, hero frames, slow motion and fast cuts
 
-Use when: choosing the shot for each beat (step 3), shaping time (step 4), and editing a build-up. Craft guidance [B]; values are [I] until measured on real references.
+Use when: choosing the shot for each beat (step 3), shaping time (step 4), and editing a build-up. Craft guidance [B]; values are [I] until measured on real references. Camera moves, lenses and product shots: [cinematography](cinematography.md).
 
 ## 1. Choose the shot from what the viewer must see
 For each beat ask: what must be seen, and from where? Then choose **size**, **angle** and **lens**.

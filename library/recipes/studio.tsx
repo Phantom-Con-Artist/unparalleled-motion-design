@@ -8,12 +8,25 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { ThreeCanvas } from '@remotion/three';
 import { useLayoutEffect, useMemo } from 'react';
 import { random, useCurrentFrame, useVideoConfig } from 'remotion';
-import { ACESFilmicToneMapping, AdditiveBlending, CanvasTexture, Color, DirectionalLight, FloatType, HalfFloatType, LinearFilter, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, OrthographicCamera, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, RepeatWrapping, SRGBColorSpace, Scene, ShaderMaterial, Vector3, WebGLRenderTarget, type Texture, type WebGLRenderer } from 'three';
+import { ACESFilmicToneMapping, AdditiveBlending, CanvasTexture, Color, DirectionalLight, FloatType, HalfFloatType, LinearFilter, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, Object3D, OrthographicCamera, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, RepeatWrapping, SRGBColorSpace, Scene, ShaderMaterial, Vector3, WebGLRenderTarget, type Texture, type WebGLRenderer } from 'three';
 
 export type Sample = { /** 0 to 1, spread evenly */ u: number; v: number; i: number; n: number };
 export type Stage = { scene: Scene; /** pose everything for time t; called once per sample */ update: (t: number, s: Sample) => void };
 export type View = { from: [number, number, number]; at: [number, number, number]; /** degrees; 15 to 30 looks like a product lens */ fov: number; /** distance in focus; default is `at` */ focus?: number; /** lens opening in scene units; 0 is all sharp */ aperture?: number };
-type Surface = 'matte' | 'stone' | 'clay' | 'plaster' | 'metal' | 'gloss' | 'wood';
+type Surface = 'matte' | 'stone' | 'clay' | 'plaster' | 'metal' | 'gloss' | 'wood' | 'glass';
+/** One light of a named setup (library/lights.json): az degrees around the subject from the camera (90 camera left, 180 behind),
+ *  el degrees above its centre, size relative to the subject's height, dist in subject heights, power relative to the key. */
+export type RigLight = { role: string; az: number; el: number; size: number; dist: number; power: number; kelvin?: number; tint?: string; shape?: string; sweep?: { from: number; to: number } };
+export type Setup = { id: string; ground: 'dark' | 'mid' | 'bright'; lights: RigLight[] };
+const LAMPS = ['key', 'fill', 'rim', 'back', 'kicker', 'top'];
+// colour temperature to an sRGB colour (Tanner Helland's fit), 1,000 K to 40,000 K
+const fromKelvin = (k: number) => {
+  const t = k / 100; const c = (v: number) => Math.max(0, Math.min(255, v)) / 255;
+  const r = t <= 66 ? 255 : 329.698727446 * (t - 60) ** -0.1332047592;
+  const g = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * (t - 60) ** -0.0755148492;
+  const b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+  return new Color().setRGB(c(r), c(g), c(b), SRGBColorSpace);
+};
 
 const halton = (i: number, b: number) => { let f = 1; let r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 export const onDisc = (u: number, v: number): [number, number] => { const r = Math.sqrt(u); return [r * Math.cos(v * Math.PI * 2), r * Math.sin(v * Math.PI * 2)]; };
@@ -40,7 +53,9 @@ const cells2 = (seed: string, y: number) => random(`${seed}line${y}`);
 
 const makeKit = (gl: WebGLRenderer) => ({
   /** A material with believable roughness and fine relief. `scale` repeats the pattern: higher is finer. */
-  surface(kind: Surface, color: string, { scale = 2, relief = 1, tint = 0 }: { scale?: number; relief?: number; /** 0 to 1: let the pattern darken the colour */ tint?: number } = {}) {
+  surface(kind: Surface, color: string, { scale = 2, relief = 1, tint = 0 }: { scale?: number; relief?: number; /** 0 to 1: let the pattern darken the colour; for glass, how strongly its colour tints what passes through */ tint?: number } = {}) {
+    // Glass shows what it reflects and what is behind it: light it with cards (white-line-glass, black-line-glass), not lamps.
+    if (kind === 'glass') return new MeshPhysicalMaterial({ color: '#ffffff', transmission: 1, ior: 1.5, thickness: 0.35 * relief, roughness: 0.03, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, attenuationColor: new Color(color), attenuationDistance: tint > 0 ? 1.2 / tint : Infinity });
     const map = surfaceMap(kind, `${kind}${color}`); map.repeat.set(scale, scale);
     const p = { matte: [0.7, 0, 0.2], stone: [0.78, 0, 0.9], clay: [0.85, 0, 0.5], plaster: [0.95, 0, 1.4], metal: [0.42, 1, 0.06], gloss: [0.32, 0, 0.04], wood: [0.5, 0, 0.35] }[kind];
     let colorMap: Texture | null = null;
@@ -70,6 +85,50 @@ const makeKit = (gl: WebGLRenderer) => ({
     const light = new PointLight(color, power, 0, 2); light.castShadow = true; light.shadow.mapSize.set(512, 512); light.shadow.bias = -0.002; light.shadow.normalBias = 0.01; light.shadow.camera.near = 0.02; light.shadow.camera.far = 30; light.shadow.radius = 1;
     return light;
   },
+  /** A named light setup (node tools/draw.mjs --light <id> --json) placed around the subject as seen from the view.
+   *  Add `objects` to the scene; call `update(progress, sample, scene)` once per sample (progress 0 to 1 over the shot
+   *  moves sweeping lights). Lamps become area lights; cards, panels and the lamps' own faces become what shiny things
+   *  reflect; a background light also becomes a lit backdrop behind the subject. */
+  rig(setup: Setup, { height = 1, view, power = 3, room = 0.02 }: { /** the subject's height in scene units */ height?: number; view: { from: [number, number, number]; at: [number, number, number] }; power?: number; room?: number }) {
+    const C = new Vector3(...view.at); const up = new Vector3(0, 1, 0);
+    const toCam = new Vector3(...view.from).sub(C).setY(0).normalize(); const left = new Vector3().crossVectors(toCam, up).normalize();
+    const dir = (az: number, el: number) => { const a = (az * Math.PI) / 180; const e = (el * Math.PI) / 180; return toCam.clone().multiplyScalar(Math.cos(a) * Math.cos(e)).addScaledVector(left, Math.sin(a) * Math.cos(e)).addScaledVector(up, Math.sin(e)); };
+    const azAt = (l: RigLight, p: number) => (l.sweep ? l.sweep.from + (l.sweep.to - l.sweep.from) * p : l.az);
+    const tone = (l: RigLight) => (l.tint ? new Color(l.tint) : l.kelvin ? fromKelvin(l.kelvin) : new Color('#ffffff'));
+    const objects: Object3D[] = [];
+    const lamps: { l: RigLight; light: DirectionalLight | PointLight; practical: boolean }[] = [];
+    for (const l of setup.lights) {
+      if (l.role === 'practical') { const p = this.lamp({ color: `#${tone(l).getHexString()}`, power: power * l.power * 6 }); objects.push(p); lamps.push({ l, light: p, practical: true }); continue; }
+      if (!LAMPS.includes(l.role)) continue;
+      const d = new DirectionalLight(tone(l), power * l.power); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); d.shadow.bias = -0.0003; d.shadow.normalBias = 0.006;
+      const reach = height * 4; Object.assign(d.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 0.1, far: 60 });
+      d.target.position.copy(C); objects.push(d, d.target); lamps.push({ l, light: d, practical: false });
+    }
+    const cards = (p: number) => setup.lights.filter((l) => l.role !== 'flag' && l.role !== 'practical').map((l) => {
+      const s = l.size * height; const strip = l.shape === 'strip';
+      return { at: dir(azAt(l, p), l.el).multiplyScalar(l.dist * height).toArray() as [number, number, number], w: strip ? s * 0.35 : s, h: strip ? s * 1.6 : s, power: l.power * (l.role === 'bounce' ? 0.6 : 1.6), tint: `#${tone(l).getHexString()}` };
+    });
+    const sweeps = setup.lights.some((l) => l.sweep);
+    let env = this.reflections(cards(0), room); let last = 0;
+    const bg = setup.lights.find((l) => l.role === 'background');
+    if (bg) {
+      const back = new Mesh(new PlaneGeometry(height * 16, height * 10), new MeshBasicMaterial({ color: tone(bg).multiplyScalar(bg.power * 0.9) }));
+      back.position.copy(C.clone().add(dir(180, 0).multiplyScalar(Math.max(2.5, bg.dist) * height))); back.lookAt(new Vector3(...view.from).setY(C.y)); objects.push(back);
+    }
+    return {
+      objects,
+      update: (progress: number, s: Sample, scene?: Scene) => {
+        if (sweeps && Math.abs(progress - last) > 1e-4) { env.dispose(); env = this.reflections(cards(progress), room); last = progress; }
+        if (scene) scene.environment = env;
+        for (const { l, light, practical } of lamps) {
+          const base = C.clone().add(dir(azAt(l, progress), l.el).multiplyScalar(l.dist * height));
+          if (practical) { light.position.copy(base); continue; }
+          const [a, b] = onDisc(s.u, s.v); const r = l.size * height * 0.5;
+          light.position.copy(base).addScaledVector(left, a * r).addScaledVector(up, b * r);
+        }
+      },
+    };
+  },
   /** Words as a surface in the set, so the scene's own light reveals them. Returns a mesh `height` units tall. */
   words(text: string, { font, weight = 600, color = '#ffffff', height = 1, track = -0.03, roughness = 0.8 }: { font: string; weight?: number; color?: string; height?: number; track?: number; roughness?: number }) {
     const px = 512; const c = document.createElement('canvas'); const x = c.getContext('2d')!; const set = () => { x.font = `${weight} ${px * 0.72}px ${font}`; x.letterSpacing = `${track}em`; x.textBaseline = 'middle'; };
@@ -79,6 +138,7 @@ const makeKit = (gl: WebGLRenderer) => ({
   },
 });
 export type Kit = ReturnType<typeof makeKit>;
+export type Rig = ReturnType<Kit['rig']>;
 
 const VERT = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const pass = (frag: string, uniforms: Record<string, { value: unknown }>, extra = {}) => { const s = new Scene(); const m = new ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: frag, depthTest: false, depthWrite: false, ...extra }); s.add(new Mesh(new PlaneGeometry(2, 2), m)); return { s, m }; };

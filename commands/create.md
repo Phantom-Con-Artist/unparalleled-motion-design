@@ -10,7 +10,7 @@ If the piece is about a real product or brand, **research it and build an authen
 Oracle: explicit choices are quoted; abstract words are grounded or flagged; `node tools/brand.mjs validate brand.json` passes (or the kit is marked unverified and the piece type-only). Ask once only if a missing fact changes the work.
 
 ## 2. Direction
-List the **inventory** and **deal** directions (`node tools/draw.mjs`), then write `direction.md` ([direction](../references/direction.md)): the claim, the **centrepiece and its motion verbs**, the **risk** (built first), **one memorable picture and three compared looks** ([look development](../references/look-development.md)), two or three [craft devices](../references/craft-devices.md), the default to beat, five directions with odds, the decisions table, the 2D/3D/blend stance. Choose the palette from the product's own pigment ([color](../references/color.md), `node tools/palette-library.mjs for <hex>`) and set the noise budget ([negative space](../references/negative-space.md)).
+List the **inventory** and **deal** directions (`node tools/draw.mjs`), then write `direction.md` ([direction](../references/direction.md)): the claim, the **centrepiece and its motion verbs**, the **risk** (built first), **one memorable picture and three compared looks** ([look development](../references/look-development.md)), two or three [craft devices](../references/craft-devices.md), the default to beat, five directions with odds, the decisions table, the 2D/3D/blend stance. The direction sheet also deals camera moves, a product shot and a light setup: record them. Choose the palette from the product's own pigment ([color](../references/color.md), `node tools/palette-library.mjs for <hex>`) and set the noise budget ([negative space](../references/negative-space.md)).
 Oracle: every decision names a fact or a need; every colour has a source, role and reason.
 
 ## 3. Storyboard
@@ -22,7 +22,7 @@ Define `style.json` tokens and `score.json` ([motion tokens](../references/motio
 Oracle: `tools/curve-audit.mjs` logic is clean (via the report); cues used have a role.
 
 ## 5. Build
-Read the [floor card](../references/floor.md) first.
+Read the [floor card](../references/floor.md) first. Light 3D with the dealt setup ([lighting setups](../references/lighting-setups.md)) and give every camera move a reason ([cinematography](../references/cinematography.md)).
 1. Render the **hero frame** of the chosen look ([look development](../references/look-development.md)); light it first ([light](../references/light.md)).
 2. **Prototype the hardest 10 to 15 seconds** and show its contact sheet before extending.
    In Remotion, start signature joins from the tested [recipes](../library/recipes/README.md).

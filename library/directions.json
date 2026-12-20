@@ -1,5 +1,5 @@
 {
- "_note": "UMD library: a synthesis of the research in this project and standard craft; provenance is [I] until measured on reference films. Each entry says where it disagrees with the default.",
+ "_note": "UMD library: a synthesis of the research in this project and standard craft; provenance is [I] until measured on reference films. Each entry says where it disagrees with the default. camera and light list the camera moves, product shots and light setups (library/camera.json, library/lights.json) that suit the direction; the dealer draws from them.",
  "directions": [
   {
    "id": "mechanism-as-camera",
@@ -22,7 +22,10 @@
     "camera-through-object-fill",
     "bar-becomes-line",
     "numeral-carry",
-    "hard-cut-on-impact"
+    "hard-cut-on-impact",
+    "impossible-camera-pass",
+    "cut-on-action",
+    "cutaway-reveal"
    ],
    "sound": [
     "felted-low",
@@ -31,6 +34,19 @@
    "physics": [
     "weighty-metal",
     "smooth-settle"
+   ],
+   "camera": [
+    "fly-through",
+    "probe-glide",
+    "arc",
+    "hero-angle",
+    "cutaway",
+    "lens-long"
+   ],
+   "light": [
+    "gradient-strip",
+    "raking-texture",
+    "top-light-tabletop"
    ],
    "risk": "The camera enters the product itself.",
    "disagrees": "the default product launch: a spinning render on a gradient, slide-in specs"
@@ -55,7 +71,10 @@
     "bar-becomes-line",
     "numeral-carry",
     "shape-match",
-    "brand-shape-mask"
+    "brand-shape-mask",
+    "rotation-match",
+    "squash-morph",
+    "cut-on-action"
    ],
    "sound": [
     "rhythm-grid",
@@ -64,6 +83,16 @@
    "physics": [
     "smooth-settle",
     "light-snap"
+   ],
+   "camera": [
+    "follow",
+    "truck",
+    "top-down",
+    "hero-angle"
+   ],
+   "light": [
+    "three-point",
+    "hard-sun"
    ],
    "risk": "No scene exists without the carrier touching it.",
    "disagrees": "fades and slides between independent slides"
@@ -88,7 +117,9 @@
     "push-through-type",
     "zoom-into-subframe",
     "shape-match",
-    "hard-cut-on-impact"
+    "hard-cut-on-impact",
+    "type-bridge",
+    "word-wipe"
    ],
    "sound": [
     "rhythm-grid",
@@ -97,6 +128,17 @@
    "physics": [
     "smooth-settle",
     "light-snap"
+   ],
+   "camera": [
+    "fly-through",
+    "low-angle",
+    "crane-rise",
+    "end-tag"
+   ],
+   "light": [
+    "hard-sun",
+    "colour-contrast",
+    "high-key"
    ],
    "risk": "The camera physically travels through the headline.",
    "disagrees": "centred headline over cards, letter-stagger entrances"
@@ -122,7 +164,10 @@
    "joins": [
     "zoom-into-subframe",
     "focus-pull",
-    "sound-bridge"
+    "sound-bridge",
+    "one-take-hidden-cut",
+    "rack-focus",
+    "powers-of-ten"
    ],
    "sound": [
     "voice-led-duck",
@@ -130,6 +175,16 @@
    ],
    "physics": [
     "smooth-settle"
+   ],
+   "camera": [
+    "crane-descend",
+    "fly-through",
+    "rack-focus",
+    "scale-ladder"
+   ],
+   "light": [
+    "top-light-tabletop",
+    "motivated-practical"
    ],
    "risk": "No cut at all for the whole piece.",
    "disagrees": "a sequence of screenshots with transitions"
@@ -154,7 +209,10 @@
     "zoom-into-subframe",
     "cursor-carry",
     "caret-grows-ground",
-    "hard-cut-on-impact"
+    "hard-cut-on-impact",
+    "crash-zoom",
+    "split-screen-merge",
+    "device-tunnel"
    ],
    "sound": [
     "mechanical-click-system",
@@ -163,6 +221,16 @@
    "physics": [
     "light-snap",
     "smooth-settle"
+   ],
+   "camera": [
+    "push-in",
+    "top-down",
+    "crash-zoom",
+    "scale-ladder"
+   ],
+   "light": [
+    "high-key",
+    "top-light-tabletop"
    ],
    "risk": "No generic graphics: only the product's own UI states.",
    "disagrees": "floating cards, rings, progress bars"
@@ -187,7 +255,9 @@
     "shape-match",
     "brand-shape-mask",
     "bar-becomes-line",
-    "object-wipe"
+    "object-wipe",
+    "squash-morph",
+    "practical-switch"
    ],
    "sound": [
     "rhythm-grid",
@@ -196,6 +266,16 @@
    "physics": [
     "smooth-settle",
     "soft-drift"
+   ],
+   "camera": [
+    "locked-off",
+    "pull-out",
+    "truck",
+    "end-tag"
+   ],
+   "light": [
+    "high-key",
+    "hard-sun"
    ],
    "risk": "A full-frame colour flood as the main transition.",
    "disagrees": "dark background with one accent and glow"
@@ -218,7 +298,9 @@
    "joins": [
     "numeral-carry",
     "shape-match",
-    "bar-becomes-line"
+    "bar-becomes-line",
+    "assembly-join",
+    "rotation-match"
    ],
    "sound": [
     "felted-low",
@@ -227,6 +309,16 @@
    "physics": [
     "smooth-settle",
     "light-snap"
+   ],
+   "camera": [
+    "top-down",
+    "arc",
+    "push-in",
+    "exploded-view"
+   ],
+   "light": [
+    "top-light-tabletop",
+    "three-point"
    ],
    "risk": "The data is shown as physical scale, not charts.",
    "disagrees": "donut rings and progress bars"
@@ -250,7 +342,10 @@
    "joins": [
     "focus-pull",
     "speed-ramp-into-cut",
-    "hard-cut-on-impact"
+    "hard-cut-on-impact",
+    "rack-focus",
+    "enter-the-reflection",
+    "powers-of-ten"
    ],
    "sound": [
     "impact-after-silence",
@@ -259,6 +354,19 @@
    "physics": [
     "soft-drift",
     "weighty-metal"
+   ],
+   "camera": [
+    "probe-glide",
+    "rack-focus",
+    "pull-out",
+    "lens-macro",
+    "material-moment",
+    "detail-trail"
+   ],
+   "light": [
+    "raking-texture",
+    "top-light-tabletop",
+    "gradient-strip"
    ],
    "risk": "Slow motion at the one decisive moment.",
    "disagrees": "fast-cut montage with whooshes"
@@ -286,7 +394,13 @@
     "hard-cut-on-impact",
     "speed-ramp-into-cut",
     "shape-match",
-    "sound-bridge"
+    "sound-bridge",
+    "impact-kit",
+    "whip-pan-pair",
+    "jump-cut-rhythm",
+    "drop-out",
+    "impact-stack",
+    "slit-scan"
    ],
    "sound": [
     "rhythm-grid"
@@ -294,6 +408,16 @@
    "physics": [
     "light-snap",
     "smooth-settle"
+   ],
+   "camera": [
+    "whip-pan",
+    "crash-zoom",
+    "low-angle",
+    "hero-angle"
+   ],
+   "light": [
+    "hard-sun",
+    "colour-contrast"
    ],
    "risk": "A full phrase of stillness in the middle of the energy.",
    "disagrees": "cutting on every beat"
@@ -317,7 +441,11 @@
    "joins": [
     "hard-cut-on-impact",
     "focus-pull",
-    "sound-bridge"
+    "sound-bridge",
+    "drop-out",
+    "lights-out-cut",
+    "light-sweep-wipe",
+    "sound-match"
    ],
    "sound": [
     "impact-after-silence"
@@ -325,6 +453,17 @@
    "physics": [
     "smooth-settle",
     "weighty-metal"
+   ],
+   "camera": [
+    "locked-off",
+    "one-way-drift",
+    "push-in",
+    "silhouette-first"
+   ],
+   "light": [
+    "low-key",
+    "rim-silhouette",
+    "light-sweep-reveal"
    ],
    "risk": "Doing almost nothing for two thirds of the piece.",
    "disagrees": "constant motion to avoid looking static"
@@ -348,7 +487,9 @@
    "joins": [
     "bar-becomes-line",
     "brand-shape-mask",
-    "shape-match"
+    "shape-match",
+    "split-screen-merge",
+    "time-reverse"
    ],
    "sound": [
     "voice-led-duck",
@@ -356,6 +497,16 @@
    ],
    "physics": [
     "smooth-settle"
+   ],
+   "camera": [
+    "truck",
+    "locked-off",
+    "top-down",
+    "scale-ladder"
+   ],
+   "light": [
+    "split",
+    "window-light"
    ],
    "risk": "The old world is shown honestly, not a straw man.",
    "disagrees": "two columns of icons with a vs"
@@ -380,7 +531,9 @@
    "joins": [
     "mascot-hand-off",
     "shape-match",
-    "hard-cut-on-impact"
+    "hard-cut-on-impact",
+    "cut-on-action",
+    "squash-morph"
    ],
    "sound": [
     "rhythm-grid",
@@ -389,6 +542,16 @@
    "physics": [
     "playful-overshoot",
     "light-snap"
+   ],
+   "camera": [
+    "follow",
+    "lead",
+    "crane-descend",
+    "hero-angle"
+   ],
+   "light": [
+    "loop",
+    "three-point"
    ],
    "risk": "The mascot is a character with a job, not a sticker.",
    "disagrees": "a logo sting at the end"
@@ -416,7 +579,10 @@
     "camera-into-card",
     "keys-become-letters",
     "shape-match",
-    "focus-pull"
+    "focus-pull",
+    "brightness-matched-cut",
+    "rack-focus",
+    "light-sweep-wipe"
    ],
    "sound": [
     "felted-low",
@@ -425,6 +591,18 @@
    "physics": [
     "soft-drift",
     "smooth-settle"
+   ],
+   "camera": [
+    "arc",
+    "truck",
+    "rack-focus",
+    "hero-angle",
+    "beauty-pass"
+   ],
+   "light": [
+    "high-key",
+    "top-light-tabletop",
+    "window-light"
    ],
    "risk": "A bright, near-white ground for a tech product.",
    "disagrees": "dark ground with neon glow and pills"
@@ -451,7 +629,9 @@
     "keys-become-letters",
     "push-through-type",
     "camera-into-card",
-    "shape-match"
+    "shape-match",
+    "squash-morph",
+    "torn-paper"
    ],
    "sound": [
     "rhythm-grid",
@@ -460,6 +640,17 @@
    "physics": [
     "soft-drift",
     "playful-overshoot"
+   ],
+   "camera": [
+    "arc",
+    "low-angle",
+    "push-in",
+    "material-moment"
+   ],
+   "light": [
+    "raking-texture",
+    "gradient-strip",
+    "three-point"
    ],
    "risk": "Letters rendered as a real material, not flat type.",
    "disagrees": "flat headline with a letter-stagger entrance"
@@ -486,7 +677,9 @@
     "iris-ground-flip",
     "weight-tips-frame",
     "shape-match",
-    "line-leads"
+    "line-leads",
+    "rotation-match",
+    "ink-bleed"
    ],
    "sound": [
     "felted-low",
@@ -495,6 +688,16 @@
    "physics": [
     "smooth-settle",
     "soft-drift"
+   ],
+   "camera": [
+    "locked-off",
+    "top-down",
+    "one-way-drift",
+    "end-tag"
+   ],
+   "light": [
+    "high-key",
+    "hard-sun"
    ],
    "risk": "Almost nothing on screen: one shape and one line carry the film.",
    "disagrees": "icons and cards illustrating each bullet"
@@ -521,7 +724,9 @@
     "letters-part",
     "roll-into-surface",
     "foreground-arrival",
-    "mark-grows-from-prop"
+    "mark-grows-from-prop",
+    "product-swap-pass",
+    "brightness-matched-cut"
    ],
    "sound": [
     "felted-low",
@@ -530,6 +735,17 @@
    "physics": [
     "soft-drift",
     "smooth-settle"
+   ],
+   "camera": [
+    "motion-control-repeat",
+    "arc",
+    "truck",
+    "hero-angle"
+   ],
+   "light": [
+    "top-light-tabletop",
+    "three-point",
+    "gradient-strip"
    ],
    "risk": "No cut during the hero swaps: the set never leaves the screen.",
    "disagrees": "one slide per product with a new gradient each time"
@@ -556,7 +772,9 @@
     "cursor-carry",
     "zoom-into-subframe",
     "caret-grows-ground",
-    "wall-cell-takes-over"
+    "wall-cell-takes-over",
+    "type-bridge",
+    "rack-focus"
    ],
    "sound": [
     "voice-led-duck",
@@ -565,6 +783,16 @@
    "physics": [
     "smooth-settle",
     "light-snap"
+   ],
+   "camera": [
+    "push-in",
+    "rack-focus",
+    "locked-off",
+    "scale-ladder"
+   ],
+   "light": [
+    "high-key",
+    "top-light-tabletop"
    ],
    "risk": "The whole interface is withheld until the last third.",
    "disagrees": "a full screenshot on a gradient with callout pills"
@@ -590,7 +818,9 @@
     "board-pan",
     "wall-cell-takes-over",
     "frame-becomes-card",
-    "hard-cut-on-impact"
+    "hard-cut-on-impact",
+    "word-wipe",
+    "whip-pan-pair"
    ],
    "sound": [
     "rhythm-grid",
@@ -599,6 +829,16 @@
    "physics": [
     "light-snap",
     "smooth-settle"
+   ],
+   "camera": [
+    "truck",
+    "pedestal",
+    "top-down",
+    "end-tag"
+   ],
+   "light": [
+    "high-key",
+    "hard-sun"
    ],
    "risk": "The whole film is one layout that exists as a still poster.",
    "disagrees": "separate centred slides with a beat-synced zoom"
@@ -625,7 +865,9 @@
     "line-leads",
     "object-wipe",
     "camera-through-object-fill",
-    "mark-grows-from-prop"
+    "mark-grows-from-prop",
+    "practical-switch",
+    "chain-reaction"
    ],
    "sound": [
     "mechanical-click-system",
@@ -634,6 +876,17 @@
    "physics": [
     "playful-overshoot",
     "weighty-metal"
+   ],
+   "camera": [
+    "follow",
+    "foreground-pass",
+    "arc",
+    "in-hand"
+   ],
+   "light": [
+    "colour-contrast",
+    "motivated-practical",
+    "window-light"
    ],
    "risk": "The colour is removed from the middle chapter so its return is felt.",
    "disagrees": "flat interface cards floating over a gradient"
@@ -660,7 +913,12 @@
     "iris-ground-flip",
     "hard-cut-on-impact",
     "wall-cell-takes-over",
-    "j-cut-voice"
+    "j-cut-voice",
+    "blind-shadow-wipe",
+    "brightness-matched-cut",
+    "smash-cut",
+    "crane-rise-reveal",
+    "dolly-zoom"
    ],
    "sound": [
     "impact-after-silence",
@@ -670,8 +928,259 @@
     "smooth-settle",
     "weighty-metal"
    ],
+   "camera": [
+    "locked-off",
+    "pull-out",
+    "lens-anamorphic",
+    "crane-rise",
+    "hero-angle"
+   ],
+   "light": [
+    "low-key",
+    "window-light",
+    "silhouette-on-bright"
+   ],
    "risk": "A third of the film gives up colour and part of the frame.",
    "disagrees": "the product in the first second on a bright gradient"
+  },
+  {
+   "id": "chain-reaction-world",
+   "name": "Cause and effect",
+   "fits": [
+    "physical-product",
+    "brand-launch",
+    "social-ad",
+    "event"
+   ],
+   "tones": [
+    "playful",
+    "precise"
+   ],
+   "needs": [
+    "3d"
+   ],
+   "idea": "The product sets off a chain: each object's motion triggers the next, and every trigger is a join. The film proves the claim by consequence instead of by statement.",
+   "blueprint": "Shot 1 (10 percent): the product at rest, one small push. Shots 2 to 5 (70 percent): one continuous chain through three spaces, each link made from the product's world, cuts hidden at the contacts. Shot 6 (20 percent): the last link lands the product in its end state, held 1.5 seconds. The sound is the objects' own contacts.",
+   "joins": [
+    "chain-reaction",
+    "cut-on-action",
+    "one-take-hidden-cut",
+    "rotation-match",
+    "hard-cut-on-impact"
+   ],
+   "sound": [
+    "mechanical-click-system",
+    "impact-after-silence"
+   ],
+   "physics": [
+    "weighty-metal",
+    "smooth-settle"
+   ],
+   "camera": [
+    "follow",
+    "truck",
+    "time-slice",
+    "top-down",
+    "hero-angle"
+   ],
+   "light": [
+    "top-light-tabletop",
+    "hard-sun",
+    "three-point"
+   ],
+   "risk": "One unbroken chain with no visible cut for at least 10 seconds.",
+   "disagrees": "a list of features read out over separate shots"
+  },
+  {
+   "id": "scale-journey",
+   "name": "Powers of ten",
+   "fits": [
+    "physical-product",
+    "data-story",
+    "explainer",
+    "brand-launch",
+    "service"
+   ],
+   "tones": [
+    "calm",
+    "precise"
+   ],
+   "needs": [
+    "3d"
+   ],
+   "idea": "One continuous zoom crosses three or more levels of scale (the material, the product, the room, the city or the planet); each level is a composed frame that adds one fact.",
+   "blueprint": "Level 1 (25 percent): macro of the material, one line. Level 2 (25 percent): the whole product at its hero angle. Level 3 (25 percent): the product in its place of use. Level 4 (25 percent): the scale where its effect is felt (a city, a network), held 1.5 seconds. Or run it in reverse, from the city down to the fibre.",
+   "joins": [
+    "powers-of-ten",
+    "zoom-into-subframe",
+    "enter-the-reflection",
+    "eye-dive",
+    "sound-bridge"
+   ],
+   "sound": [
+    "airy-bed",
+    "felted-low"
+   ],
+   "physics": [
+    "soft-drift",
+    "smooth-settle"
+   ],
+   "camera": [
+    "push-in",
+    "pull-out",
+    "probe-glide",
+    "lens-macro",
+    "scale-ladder"
+   ],
+   "light": [
+    "top-light-tabletop",
+    "window-light",
+    "hard-sun"
+   ],
+   "risk": "Never cut: the whole journey is one move.",
+   "disagrees": "a statistic on a card"
+  },
+  {
+   "id": "light-reveals",
+   "name": "Light reveals it",
+   "fits": [
+    "physical-product",
+    "brand-launch",
+    "event"
+   ],
+   "tones": [
+    "luxury",
+    "bold"
+   ],
+   "needs": [
+    "3d"
+   ],
+   "idea": "A dark set where light alone tells the story: the product is found by a sweep, shaped by its edges and named by a lamp that switches on. Every join is a change of light.",
+   "blueprint": "Shot 1 (20 percent): darkness and one rim line, silhouette first. Shot 2 (30 percent): a light sweep travels the body (beauty pass). Shot 3 (30 percent): a practical switches on and the scene becomes the place of use. Shot 4 (20 percent): the end tag in low key, held.",
+   "joins": [
+    "light-sweep-wipe",
+    "practical-switch",
+    "lights-out-cut",
+    "blind-shadow-wipe",
+    "brightness-matched-cut"
+   ],
+   "sound": [
+    "impact-after-silence",
+    "felted-low"
+   ],
+   "physics": [
+    "smooth-settle",
+    "weighty-metal"
+   ],
+   "camera": [
+    "one-way-drift",
+    "arc",
+    "rack-focus",
+    "silhouette-first",
+    "beauty-pass"
+   ],
+   "light": [
+    "low-key",
+    "rim-silhouette",
+    "light-sweep-reveal",
+    "white-line-glass",
+    "motivated-practical"
+   ],
+   "risk": "The first 2 seconds show only an outline of light.",
+   "disagrees": "a fully lit product spinning on a gradient"
+  },
+  {
+   "id": "rewind",
+   "name": "Rewind",
+   "fits": [
+    "physical-product",
+    "service",
+    "brand-launch",
+    "social-ad",
+    "explainer"
+   ],
+   "tones": [
+    "playful",
+    "editorial"
+   ],
+   "needs": [],
+   "idea": "The story runs backwards from the result to its origin: the finished thing un-makes itself into the moment it began, then plays forward once, fast, to the end.",
+   "blueprint": "Shot 1 (15 percent): the result, held. Shots 2 to 4 (55 percent): time reverses through three earlier states with motion blur, each reverse landing on a hold. Shot 5 (30 percent): one forward run at speed to the result, ending on the mark.",
+   "joins": [
+    "time-reverse",
+    "speed-ramp-into-cut",
+    "smash-cut",
+    "cut-on-action"
+   ],
+   "sound": [
+    "rhythm-grid",
+    "impact-after-silence"
+   ],
+   "physics": [
+    "light-snap",
+    "smooth-settle"
+   ],
+   "camera": [
+    "locked-off",
+    "one-way-drift",
+    "crash-zoom",
+    "scale-ladder"
+   ],
+   "light": [
+    "three-point",
+    "window-light",
+    "hard-sun"
+   ],
+   "risk": "The reverse reads with no words at all.",
+   "disagrees": "a before and after told in two still frames"
+  },
+  {
+   "id": "made-by-hand",
+   "name": "Made by hand",
+   "fits": [
+    "brand-launch",
+    "explainer",
+    "social-ad",
+    "event",
+    "reel"
+   ],
+   "tones": [
+    "warm",
+    "editorial",
+    "playful"
+   ],
+   "needs": [],
+   "idea": "The film is a physical medium: paper, ink, print or photocopy. Every join is the medium's own process (a tear, a bleed, a print pass), and light rakes across real texture.",
+   "blueprint": "Choose one medium. Shot 1 (25 percent): the blank material under raking light. Shots 2 to 4 (55 percent): the message made in the medium, each change by its own process (tear, bleed, scan). Shot 5 (20 percent): the finished piece held, the mark printed last.",
+   "joins": [
+    "torn-paper",
+    "ink-bleed",
+    "halftone-dissolve",
+    "scan-bar",
+    "type-bridge"
+   ],
+   "sound": [
+    "felted-low",
+    "airy-bed"
+   ],
+   "physics": [
+    "soft-drift",
+    "light-snap"
+   ],
+   "camera": [
+    "top-down",
+    "truck",
+    "locked-off",
+    "lens-macro",
+    "material-moment"
+   ],
+   "light": [
+    "raking-texture",
+    "window-light",
+    "motivated-practical"
+   ],
+   "risk": "No digital-looking edge anywhere: every edge is cut, torn or printed.",
+   "disagrees": "clean vector shapes sliding over a gradient"
   }
  ]
 }

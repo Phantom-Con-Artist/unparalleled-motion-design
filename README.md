@@ -72,13 +72,25 @@ A two-slide deck with placeholder text and no images. The one fact in it is that
 </tr>
 </table>
 
-### Recipes: ten tested moves
+### Recipes: tested moves
 
-Ready-made Remotion components, so the agent starts from something that works.
+Twenty-one ready-made Remotion components, so the agent starts from something that works, including a 3D product studio and a shader layer for finishes meshes cannot give: silk, marbled ink, cloud, molten metal. Ten of them:
 
 <p align="center"><img src="https://github.com/Phantom-Con-Artist/unparalleled-motion-design/raw/media/recipes.gif" alt="Ten looping tiles: push through type, numeral carry, caret to ground, object wipe, masked lines, hinged panels, camera into card and its reverse, iris flip, surface to ground" width="100%"></p>
 
 See [library/recipes](library/recipes/README.md) for when to use each one.
+
+### Style bank: twelve finished looks (new in 0.4)
+
+Twelve short films, each a complete style built in code with no stock, no samples and no generated pictures, so an agent can rebuild one exactly or take only its principles. They run from still to kinetic:
+
+| Tempo | Styles |
+| --- | --- |
+| Still: ethereal, slow, nature | `organza` (sheer veils in back light), `cloud-sculpture` (a cumulus in the shape of a chair), `suminagashi` (marbled ink taken by washi), `golden-angle` (a bloom opening in golden-angle order) |
+| Measured: unfathomable, boutique | `herbarium` (a botanical plate that engraves itself), `monolith` (a mirror slab holding a night that is not there), `droste-salon` (a gallery inside its own painting), `maison` (blind emboss, hot foil, a blind's shadow) |
+| Kinetic: energetic, fast, maximal | `liquid-gold` (molten gold from drop to ring to crown), `bauhaus-stage` (geometric dancers under three spots), `cut-up-couture` (a fashion teaser cut on the beat), `wunderkammer` (a gilded cabinet of curiosities) |
+
+Each takes its words and palette as props. Version 0.4 ships the code in [library/styles](library/styles); contact sheets, style cards and the `/recreate` and `/inspire` commands that use them come next.
 
 > **What this does and does not show.** These are real outputs made while building the skill, by its author with an agent. They are examples, not a benchmark. A strong model with a detailed prompt can also make a good film, so try the skill on your own brief and judge the result.
 
@@ -96,7 +108,7 @@ Then ask your agent:
 /create a 20 second vertical launch video for our folding bike
 ```
 
-That copies about 90 small text files (under 1 MB) into `.claude/skills/umd`, or `.agents/skills/umd` if your project uses that. No pictures, no dependencies, nothing running in the background. **Run the same command again to update:** files you changed yourself are kept as a backup. To remove it, delete the `umd` folder.
+That copies about 110 small files (under 1 MB, text plus one small reference sheet) into `.claude/skills/umd`, or `.agents/skills/umd` if your project uses that. No clips, no dependencies, nothing running in the background. **Run the same command again to update:** files you changed yourself are kept as a backup. To remove it, delete the `umd` folder.
 
 | Option | What it does |
 | --- | --- |
@@ -143,7 +155,7 @@ flowchart LR
   F -- clear --> G[Delivery gate<br/>and human review]
 ```
 
-1. **Directions are dealt, not guessed.** A script offers three researched directions from a library of 20, so the agent does not fall back on the usual one.
+1. **Directions are dealt, not guessed.** A script offers three researched directions from a library of 25, each with its own camera moves and light setups, so the agent does not fall back on the usual one.
 2. **The product drives the motion.** Every move and join comes from what the product does, and has to be better than a plain cut.
 3. **The brand is authentic.** Logos and mascots are used as supplied and never redrawn. Every brand value needs a source.
 4. **Each shot is 2D, 3D or a blend for a stated reason.**
@@ -156,7 +168,7 @@ flowchart LR
 | [`SKILL.md`](SKILL.md) | The entry point: rules, flow and routing |
 | [`commands/`](commands) | The five commands |
 | [`references/`](references) | Short craft guides: direction, storyboard, joins, type, colour, sound and more |
-| [`library/`](library) | 20 directions, 29 joins, sound and physics presets, and the [recipes](library/recipes/README.md) |
+| [`library/`](library) | 25 directions, 66 joins, 41 camera moves, lenses and product shots, 21 light setups with a [light sheet](library/lights-sheet.jpg), sound and physics presets, the [recipes](library/recipes/README.md) and 12 [style examples](library/styles) |
 | [`routes/`](routes) | How to build with Remotion, HyperFrames, ffmpeg, Lottie, Blender or another tool |
 | [`tools/`](tools) | Scripts that plan, measure and check |
 | [`scripts/`](scripts) | Install the skill, validate its structure |
@@ -184,7 +196,7 @@ flowchart LR
 | `probe.mjs`, `storyboard.mjs` | What is installed; reads and validates the shot list |
 | `assets-check.mjs`, `cutout.mjs` | Reads the `assets/` folder for a reel; cuts subjects out, or says who has to |
 | `ingest.mjs`, `plan-time.mjs` | Images, video, PDF, PPTX, DOCX to numbered items; exact time budget |
-| `draw.mjs` | Deals researched motion directions (then joins, sound, physics) so agents choose among options instead of defaulting |
+| `draw.mjs` | Deals researched motion directions (then joins, sound, physics, camera and light) so agents choose among options instead of defaulting; lists joins by section energy, camera moves, and light setups by material |
 | `shot-lengths.mjs`, `reference-profile.mjs` | Cut detection and shot-length median and spread; a numbers-only technique card for any reference clip |
 | `done-gate.mjs` | Blocks delivery when records are missing or the report is absent, stale, a draft, or shows a broken floor |
 | `join-profile.mjs` | Finds soft joins that cut detection misses and measures how long each lasts |
@@ -217,7 +229,8 @@ flowchart LR
 - **Alpha.** Results depend on your model and your request. No claim is made that it beats a plain prompt.
 - **Scripts cannot judge taste, hierarchy or sync with sound.** Someone has to watch the result.
 - **The Remotion and footage routes have been run from start to finish.** HyperFrames, Lottie, Blender, and `/polish` on a deck have not.
-- **Many numbers are starting points.** Join lengths were measured on ten films; holds, cuts on motion and beat lock on 13. Others, including loudness targets and platform safe areas, are marked unverified.
+- **Many numbers are starting points.** Join lengths were measured on ten films; holds, cuts on motion and beat lock on 13. The newer joins, camera moves and light setups come from tutorials and practice and are not measured yet. Others, including loudness targets and platform safe areas, are marked unverified.
+- **The style bank is new.** Its twelve looks were checked on still frames; their clips, flash reports and cards are not finished, and nothing deals them yet.
 - **`/showreel` edits; it does not create the work.** Background removal needs an installed tool such as `rembg`, a plain background with ImageMagick, or you.
 
 ## Contributing and support

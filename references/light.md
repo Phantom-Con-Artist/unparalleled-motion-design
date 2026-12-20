@@ -1,6 +1,6 @@
 # Light
 
-Use when: anything is 3D, filmed, or should feel physical. Light decides whether an object looks expensive more than its model does. Tags: [O] seen in the relighting tests behind the `studio.tsx` recipe, [B] common studio practice.
+Use when: anything is 3D, filmed, or should feel physical. Light decides whether an object looks expensive more than its model does. Tags: [O] seen in the relighting tests behind the `studio.tsx` recipe, [B] common studio practice. Named setups with positions, ratios, glass and metal: [lighting setups](lighting-setups.md).
 
 ## 1. Decide what the light means
 Write one line before placing a lamp: **where does the light come from in this world, and what does it say?** Low and warm: an ending, closeness. High and soft: openness, honesty. One hard side light: form, tension. The best case: **the product is the light**, or changes it.

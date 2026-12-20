@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Installs the skill into a project, or for the whole user account. Copies only what an agent needs: no pictures,
-// tests or dependencies. Remembers what it wrote, so an update replaces its own files quietly, removes files the skill
+// Installs the skill into a project, or for the whole user account. Copies only what an agent needs: no clips,
+// tests or dependencies (pictures only as small JPEG sheets in library/). Remembers what it wrote, so an update replaces its own files quietly, removes files the skill
 // no longer has, and keeps a backup only of files you changed yourself.
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
