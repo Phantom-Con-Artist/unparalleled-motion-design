@@ -96,6 +96,8 @@ Each takes its words and palette as props. Version 0.4 ships the code in [librar
 
 ## Quick start
 
+To test a brief or deck before installing locally, you can [turn a brief or deck into a directed video](https://socialistic.ai/en/skill/unparalleled-motion-design-99c7fb?utm_source=github&utm_medium=readme&utm_campaign=20261221-design-skills&utm_content=hyperlink) in your browser (alpha; Remotion and footage routes only, no local setup or API key needed).
+
 In your project folder, run:
 
 ```bash
